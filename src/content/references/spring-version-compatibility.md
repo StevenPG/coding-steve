@@ -3,7 +3,7 @@ title: Spring Version Compatibility Cheatsheet
 description: A continuously updated reference for aligning Java, Gradle, Spring Boot, and Spring Cloud versions.
 slug: spring-version-compatibility
 pubDatetime: 2025-05-04T12:00:00.000Z
-modDatetime: 2026-11-21T12:00:00.000Z
+modDatetime: 2026-12-01T12:00:00.000Z
 tags:
   - gradle
   - java
@@ -106,9 +106,10 @@ after a `buildSrc` or included-build change in large multi-project builds), plus
 Platform tests (ArchUnit rules, Spek scopes) and predefined Problems API groups. Two patches followed fast: **9.9.1**
 (November 10, 2026, three security fixes) and **9.9.2** (November 19, 2026, four more security fixes, including an
 SFTP repository host-key-verification bypass and a daemon registry briefly readable by other local users, plus a
-regression fix for plugin resolution against repositories that return 401 for the plugin marker jar). Run **9.9.2**;
-don't stay on 9.9.0 or 9.9.1. You can still compile/test against newer JDKs via toolchains while running Gradle
-itself on an older supported JVM. Source:
+regression fix for plugin resolution against repositories that return 401 for the plugin marker jar). A third patch,
+**9.9.3** (November 27, 2026), carries no new security fixes; it just fixes a 9.9.2 regression where Gradle failed to
+start when `GRADLE_USER_HOME` sat on an ImDisk RAM disk. Run **9.9.3**; don't stay on 9.9.0, 9.9.1, or 9.9.2. You can
+still compile/test against newer JDKs via toolchains while running Gradle itself on an older supported JVM. Source:
 [Gradle compatibility docs](https://docs.gradle.org/current/userguide/compatibility.html).
 
 ---

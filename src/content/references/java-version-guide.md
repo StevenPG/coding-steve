@@ -3,7 +3,7 @@ title: Java Version Guide
 description: What's new in each Java release from 8 onward, with LTS versions marked and links to release notes.
 slug: java-version-guide
 pubDatetime: 2026-06-26T12:00:00.000Z
-modDatetime: 2026-11-21T12:00:00.000Z
+modDatetime: 2026-12-01T12:00:00.000Z
 tags:
   - java
 order: 1
@@ -254,7 +254,10 @@ highlights and a link to the release notes. For the complete picture of any vers
 > **ahead-of-time code compilation** ([JEP 544](https://openjdk.org/jeps/544), which stores JIT-compiled native code
 > in the AOT cache, see our [benchmark deep-dive](/posts/java-28-aot-code-compilation-jep-544/) for the numbers), and
 > two ZGC improvements for **faster startup and warmup** ([JEP 545](https://openjdk.org/jeps/545)) and **adaptive
-> heap sizing** ([JEP 546](https://openjdk.org/jeps/546)).
+> heap sizing** ([JEP 546](https://openjdk.org/jeps/546)). An eleventh JEP joined on November 9: a fourth, no-change
+> preview of **lazy constants** ([JEP 547](https://openjdk.org/jeps/547), formerly Stable Values / Computed
+> Constants), whose review closed November 18 without objection. Early-access builds are up to **build 24** as of
+> this review.
 
 > **Security advisory: patch now.** The November 17, 2026 quarterly Critical Patch Update fixes
 > [CVE-2026-114938](https://nvd.nist.gov/vuln/detail/CVE-2026-114938), nicknamed "Java4Shell": a heap out-of-bounds
