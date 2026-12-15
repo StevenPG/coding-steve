@@ -3,7 +3,7 @@ title: Spring Version Compatibility Cheatsheet
 description: A continuously updated reference for aligning Java, Gradle, Spring Boot, and Spring Cloud versions.
 slug: spring-version-compatibility
 pubDatetime: 2025-05-04T12:00:00.000Z
-modDatetime: 2026-12-01T12:00:00.000Z
+modDatetime: 2026-12-15T12:00:00.000Z
 tags:
   - gradle
   - java
@@ -108,8 +108,16 @@ Platform tests (ArchUnit rules, Spek scopes) and predefined Problems API groups.
 SFTP repository host-key-verification bypass and a daemon registry briefly readable by other local users, plus a
 regression fix for plugin resolution against repositories that return 401 for the plugin marker jar). A third patch,
 **9.9.3** (November 27, 2026), carries no new security fixes; it just fixes a 9.9.2 regression where Gradle failed to
-start when `GRADLE_USER_HOME` sat on an ImDisk RAM disk. Run **9.9.3**; don't stay on 9.9.0, 9.9.1, or 9.9.2. You can
-still compile/test against newer JDKs via toolchains while running Gradle itself on an older supported JVM. Source:
+start when `GRADLE_USER_HOME` sat on an ImDisk RAM disk. A fourth patch, **9.9.4** (December 10, 2026), fixes two
+security issues: a critical (9.3) code-injection flaw in Kotlin DSL plugin accessors and a high-severity (8.9) bug
+where a repository content filter's `includeModule` matched by regular expression instead of an exact module name.
+It also upgrades vulnerable third-party dependencies (Apache Commons Codec, Apache MINA SSHD, and dd-plist), and
+fixes the `wrapper` task so regenerating it keeps an existing `gradle-wrapper.properties`' distribution type,
+timeouts, retries, and paths instead of overwriting them with defaults (the `distributionUrl` itself still
+regenerates). Run **9.9.4**; don't stay on 9.9.0 through 9.9.3. The same two security fixes and dependency upgrades
+also shipped the same day in **8.14.9** for anyone still on the 8.x line, alongside Java 24 support for the Gradle
+daemon and toolchains and the same ImDisk `GRADLE_USER_HOME` startup fix. You can still compile/test against newer
+JDKs via toolchains while running Gradle itself on an older supported JVM. Source:
 [Gradle compatibility docs](https://docs.gradle.org/current/userguide/compatibility.html).
 
 ---

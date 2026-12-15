@@ -3,7 +3,7 @@ title: Go Version Guide
 description: What's new in each major Go release, with support status marked and links to release notes.
 slug: go-version-guide
 pubDatetime: 2026-06-26T12:00:00.000Z
-modDatetime: 2026-11-21T12:00:00.000Z
+modDatetime: 2026-12-15T12:00:00.000Z
 tags:
   - golang
 order: 2
@@ -48,6 +48,18 @@ painless.
 > (CVE-2026-97054) and a cluster of `cgo` build-flag issues that can lead to arbitrary code execution or file writes
 > at build or link time (CVE-2026-97033 through CVE-2026-97036). Upgrade promptly if your build pipeline runs `cgo`
 > against untrusted source, or if you serve HTTP/1 traffic with `http.MaxBytesReader`.
+>
+> A second security batch followed on **December 8, 2026**: **go1.27.5** and **go1.26.12** together fix six more
+> vulnerabilities, this time all in `net/http` and the packages built on it. The headline fix closes a cross-request
+> leak in an HTTPS proxy, where a proxied connection got cached under the *target* host's address instead of the
+> proxy's, letting the proxy see a client's later requests to that target (CVE-2026-97053). The rest are
+> resource-exhaustion bugs reachable from untrusted input: excessive CPU converting long, invalid Unicode hostnames
+> via IDNA (CVE-2026-97044); unbounded memory from error values while decoding malicious `encoding/json` input
+> (CVE-2026-97050); large `Content-Disposition` headers pinned in memory despite short field/file names
+> (CVE-2026-97049); excessive allocations from unused RFC 2231 continuation parameters in `Content-Type` /
+> `Content-Disposition` headers (CVE-2026-97048); and heavy CPU use in `net/http/httputil.ReverseProxy` from
+> inefficient trailer deduplication when a backend sends many trailers (CVE-2026-97047). Upgrade promptly if you run
+> a reverse proxy or parse headers from untrusted clients or backends.
 >
 > **Go 1.28** is next, expected around **February 2027** under the usual six-month cadence. As of November 2026 the
 > draft notes have real content: two new `go vet` analyzers (`scannererr`, `sqlrowserr`), a bootstrap requirement of

@@ -3,7 +3,7 @@ title: Python Version Guide
 description: What's new in each Python 3 release, with support status marked and links to the official What's New notes.
 slug: python-version-guide
 pubDatetime: 2026-06-26T12:00:00.000Z
-modDatetime: 2026-11-21T12:00:00.000Z
+modDatetime: 2026-12-15T12:00:00.000Z
 tags:
   - python
 order: 3
@@ -53,9 +53,14 @@ A scannable "what's new" for modern Python 3 releases. Python ships one feature 
 > from other languages (`match` for `switch x:`, `del` for `delete x`, catching `&&`/`||` too); `ssl` adds Encrypted
 > Client Hello support when built against OpenSSL 4.0+; and CPython can now be built for tvOS, watchOS, and
 > visionOS (not yet official [PEP 11](https://peps.python.org/pep-0011/) tiers). `collections.abc.ByteString` is
-> slated for removal in 3.17, and the `ast` slice classes in 3.21. The next alpha, **3.16.0a3, is due December 15,
-> 2026**; beta begins May 4, 2027, the release candidate lands July 27, 2027, and final release is targeted for
-> **October 5, 2027**. Details can still change before beta freezes the feature set.
+> slated for removal in 3.17, and the `ast` slice classes in 3.21. The draft gained more shape since our last
+> review: a **None-coalescing operator** ([PEP 824](https://peps.python.org/pep-0824/), `x ?? y` evaluates to `x`
+> unless `x` is `None`, in which case it evaluates to `y`); new half-turn trig functions `math.cospi()`,
+> `math.sinpi()`, and `math.tanpi()`; `os.pidfd_getfd()` for duplicating a file descriptor from another process via
+> its pidfd (Linux 5.6+); and a `curses` rewrite adding wide-character support and a new complex-character type. The
+> next alpha, **3.16.0a3, is due December 15, 2026**; beta begins May 4, 2027, the release candidate lands July 27,
+> 2027, and final release is targeted for **October 5, 2027**. Details can still change before beta freezes the
+> feature set.
 >
 > Meanwhile, **Python 3.13 left its bugfix phase on October 1, 2026** and now receives security-only fixes, and
 > **Python 3.10 reached end of life on October 1, 2026** (final release 3.10.22), a month earlier than the October

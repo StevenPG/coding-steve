@@ -3,7 +3,7 @@ title: Java Version Guide
 description: What's new in each Java release from 8 onward, with LTS versions marked and links to release notes.
 slug: java-version-guide
 pubDatetime: 2026-06-26T12:00:00.000Z
-modDatetime: 2026-12-01T12:00:00.000Z
+modDatetime: 2026-12-15T12:00:00.000Z
 tags:
   - java
 order: 1
@@ -256,8 +256,10 @@ highlights and a link to the release notes. For the complete picture of any vers
 > two ZGC improvements for **faster startup and warmup** ([JEP 545](https://openjdk.org/jeps/545)) and **adaptive
 > heap sizing** ([JEP 546](https://openjdk.org/jeps/546)). An eleventh JEP joined on November 9: a fourth, no-change
 > preview of **lazy constants** ([JEP 547](https://openjdk.org/jeps/547), formerly Stable Values / Computed
-> Constants), whose review closed November 18 without objection. Early-access builds are up to **build 24** as of
-> this review.
+> Constants), whose review closed November 18 without objection. **JDK 28 entered Rampdown Phase One in late
+> November 2026**: Mark Reinhold forked the mainline to a stabilization repository, locking in a twelfth and final
+> JEP, a thirteenth incubator round of the **Vector API** ([JEP 548](https://openjdk.org/jeps/548)), with no further
+> JEPs to be added before the March 2027 GA. Early-access builds are up to **build 27** as of this review.
 
 > **Security advisory: patch now.** The November 17, 2026 quarterly Critical Patch Update fixes
 > [CVE-2026-114938](https://nvd.nist.gov/vuln/detail/CVE-2026-114938), nicknamed "Java4Shell": a heap out-of-bounds
@@ -268,7 +270,8 @@ highlights and a link to the release notes. For the complete picture of any vers
 > its matching fixed build). **Java 8 and 11 are not affected**, since they predate the vulnerable intrinsic. Until
 > you can patch, the JVM flag `-XX:-UseBASE64Intrinsics` disables the affected code path as a mitigation. Oracle,
 > OpenJDK, Corretto, and Zulu shipped fixes on November 17; Temurin and some Linux distributions followed within a
-> few days. Confirm your build number against your vendor's own advisory.
+> few days. Confirm your build number against your vendor's own advisory. No further Java security releases landed
+> in the four weeks since; Oracle's next quarterly Critical Patch Update is scheduled for **January 19, 2027**.
 
 ## How Java Support Works
 
