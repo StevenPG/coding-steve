@@ -3,7 +3,7 @@ title: Spring Version Compatibility Cheatsheet
 description: A continuously updated reference for aligning Java, Gradle, Spring Boot, and Spring Cloud versions.
 slug: spring-version-compatibility
 pubDatetime: 2025-05-04T12:00:00.000Z
-modDatetime: 2026-12-15T12:00:00.000Z
+modDatetime: 2026-12-22T12:00:00.000Z
 tags:
   - gradle
   - java
@@ -25,12 +25,12 @@ Which Java, Spring Cloud, and Gradle versions work with your Spring Boot version
 
 Find your Spring Boot line and read across.
 
-| Spring Boot | Java    | Spring Cloud           | Open-source support |
-| :---------- | :------ | :--------------------- | :------------------ |
-| **4.2.x**   | 17 - 27 | 2026.0.x (Paddington)  | Yes, end date TBD   |
-| **4.1.x**   | 17 - 26 | 2025.1.x (Oakwood)     | Until July 31, 2027 |
-| **4.0.x**   | 17 - 25 | 2025.1.x (Oakwood)     | Until Dec 31, 2026  |
-| **3.5.x**   | 17 - 25 | 2025.0.x (Northfields) | Ended June 30, 2026 |
+| Spring Boot | Latest patch | Java    | Spring Cloud           | Open-source support |
+| :---------- | :----------- | :------ | :--------------------- | :------------------ |
+| **4.2.x**   | 4.2.1        | 17 - 27 | 2026.0.x (Paddington)  | Until Dec 31, 2027  |
+| **4.1.x**   | 4.1.4        | 17 - 26 | 2025.1.x (Oakwood)     | Until July 31, 2027 |
+| **4.0.x**   | 4.0.11       | 17 - 25 | 2025.1.x (Oakwood)     | Until Dec 31, 2026  |
+| **3.5.x**   | 3.5.16       | 17 - 25 | 2025.0.x (Northfields) | Ended June 30, 2026 |
 
 **Gradle:** run **9.9.4**, or **8.14.9** if you're still on 8.x. Earlier 9.9 releases have known security flaws.
 

@@ -3,20 +3,38 @@ title: Python Version Guide
 description: What's new in each Python 3 release, with support status marked and links to the official What's New notes.
 slug: python-version-guide
 pubDatetime: 2026-06-26T12:00:00.000Z
-modDatetime: 2026-12-15T12:00:00.000Z
+modDatetime: 2026-12-22T12:00:00.000Z
 tags:
   - python
 order: 3
+# Upkeep: keep the intro and tables short. Release, patch, and preview details go
+# in a collapsible ref-box, one bullet per change, never a running paragraph.
 ---
 
 A scannable "what's new" for modern Python 3 releases. Python ships one feature release per year (every **October**).
 
-> **Python has no LTS**, but every release gets a fixed **~5-year** support window: roughly 2 years of bug fixes
-> followed by 3 years of security-only fixes. For exact dates always check the
-> [official version status page](https://devguide.python.org/versions/). Version numbers below link to the "What's New"
-> notes.
+**Jump to:** [Current versions](#current-versions) &middot; [Release history](#release-history) &middot;
+[Release details](#release-details) &middot; [How support works](#how-python-support-works)
+
+## Current Versions
+
+| Line     | Run this    | Released     | Gets                                |
+| :------- | :---------- | :----------- | :---------------------------------- |
+| **3.15** | **3.15.3**  | Dec 8, 2026  | Bug and security fixes              |
+| **3.14** | **3.14.11** | Dec 8, 2026  | Bug and security fixes              |
+| 3.13     | 3.13.18     | Oct 25, 2026 | Security fixes only, since Oct 2026 |
+| 3.12     | 3.12.16     | Oct 25, 2026 | Security fixes only                 |
+| 3.11     | 3.11.18     | Oct 25, 2026 | Security fixes only                 |
+| 3.10     | 3.10.22     | Oct 1, 2026  | Nothing: end of life since Oct 2026 |
+
+- **Python has no LTS.** Every release gets about 2 years of bug fixes, then 3 years of security fixes.
+- **Still on 3.10?** Plan the jump now.
+- **Next up:** Python 3.16, targeted for October 5, 2027.
+- For exact dates, check the [official version status page](https://devguide.python.org/versions/).
 
 ## Release History
+
+Version numbers link to the official "What's New" notes.
 
 | Version                                              | Released | Status        | Highlights                                                                                                                                                                 |
 | :--------------------------------------------------- | :------- | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -31,45 +49,60 @@ A scannable "what's new" for modern Python 3 releases. Python ships one feature 
 | [3.7](https://docs.python.org/3/whatsnew/3.7.html)   | Jun 2018 | End of life   | `dataclasses`, `breakpoint()`, deferred annotation imports, guaranteed dict ordering                                                                                       |
 | [3.6](https://docs.python.org/3/whatsnew/3.6.html)   | Dec 2016 | End of life   | **f-strings**, variable annotations, async generators & comprehensions, `secrets`                                                                                          |
 
-> **Python 3.15.0 shipped on October 9, 2026**, a week later than originally scheduled, after the release team
-> held rc3 back to fix a last-minute lazy-import regression. Headliners: **explicit lazy imports**
-> ([PEP 810](https://peps.python.org/pep-0810/), a `lazy import`/`lazy from` soft keyword that defers module
-> loading until first use), **UTF-8 as the default text encoding** ([PEP 686](https://peps.python.org/pep-0686/),
-> `open()` no longer follows the locale), new `frozendict` ([PEP 814](https://peps.python.org/pep-0814/)) and
-> `sentinel` ([PEP 661](https://peps.python.org/pep-0661/)) builtins, unpacking in comprehensions
-> ([PEP 798](https://peps.python.org/pep-0798/), e.g. `[*L for L in lists]`), a dedicated `profiling` package with the
-> new Tachyon sampling profiler ([PEP 799](https://peps.python.org/pep-0799/)), frame pointers on by default
-> ([PEP 831](https://peps.python.org/pep-0831/)), and a **stable ABI for free-threaded builds**
-> ([PEP 803](https://peps.python.org/pep-0803/), the `abi3t` target). See
-> [What's New in Python 3.15](https://docs.python.org/3/whatsnew/3.15.html) for the complete list.
->
-> **Python 3.16 development is underway**: [3.16.0a1](https://www.python.org/downloads/release/python-3160a1/) shipped
-> October 13, 2026, and [3.16.0a2](https://www.python.org/downloads/release/python-3160a2/) followed on schedule
-> November 10, 2026, per the release calendar fixed by [PEP 826](https://peps.python.org/pep-0826/) (release
-> manager: Savannah Ostrowski). A real feature list has started to take shape: the `re` module gains nested
-> character sets, set operations, and matching by Unicode properties; `uuid4()` and `uuid7()` get C implementations
-> roughly 15-30x faster than the pure-Python versions; startup time drops further with optimizations to garbage
-> collection and built-in object construction; `SyntaxError` now suggests Python equivalents for keywords ported
-> from other languages (`match` for `switch x:`, `del` for `delete x`, catching `&&`/`||` too); `ssl` adds Encrypted
-> Client Hello support when built against OpenSSL 4.0+; and CPython can now be built for tvOS, watchOS, and
-> visionOS (not yet official [PEP 11](https://peps.python.org/pep-0011/) tiers). `collections.abc.ByteString` is
-> slated for removal in 3.17, and the `ast` slice classes in 3.21. The draft gained more shape since our last
-> review: a **None-coalescing operator** ([PEP 824](https://peps.python.org/pep-0824/), `x ?? y` evaluates to `x`
-> unless `x` is `None`, in which case it evaluates to `y`); new half-turn trig functions `math.cospi()`,
-> `math.sinpi()`, and `math.tanpi()`; `os.pidfd_getfd()` for duplicating a file descriptor from another process via
-> its pidfd (Linux 5.6+); and a `curses` rewrite adding wide-character support and a new complex-character type. The
-> next alpha, **3.16.0a3, is due December 15, 2026**; beta begins May 4, 2027, the release candidate lands July 27,
-> 2027, and final release is targeted for **October 5, 2027**. Details can still change before beta freezes the
-> feature set.
->
-> Meanwhile, **Python 3.13 left its bugfix phase on October 1, 2026** and now receives security-only fixes, and
-> **Python 3.10 reached end of life on October 1, 2026** (final release 3.10.22), a month earlier than the October
-> 31 date in our last update. An emergency round of security releases also went out on **October 21, 2026**:
-> **3.15.1**, **3.14.9**, and **3.13.17** bundled pip 26.2.2 with certifi 2026.10.19 to block a compromised
-> eMudhra/emSign root CA whose weak, guessable intermediate keys could be used to forge HTTPS certificates. Routine
-> follow-ups **3.15.2**, **3.14.10**, and **3.13.18** shipped October 25, 2026. Status labels above are approximate,
-> the [devguide version page](https://devguide.python.org/versions/) is the source of truth for bugfix vs. security-only
-> vs. EOL dates.
+## Release Details
+
+<details class="ref-box">
+<summary><span class="ref-box-title">October 2026 security releases</span><span class="ref-box-date">Oct 2026</span></summary>
+
+- **3.15.1, 3.14.9, and 3.13.17** (Oct 21): emergency releases that bundle pip 26.2.2 with certifi 2026.10.19. They block a compromised eMudhra/emSign root CA whose guessable intermediate keys could be used to forge HTTPS certificates.
+- **3.15.2, 3.14.10, and 3.13.18** (Oct 25): routine follow-ups
+
+</details>
+
+<details class="ref-box">
+<summary><span class="ref-box-title">Python 3.15</span><span class="ref-box-date">Oct 9, 2026</span></summary>
+
+- **Explicit lazy imports**: `lazy import` and `lazy from` defer loading a module until first use ([PEP 810](https://peps.python.org/pep-0810/))
+- **UTF-8 is the default text encoding**: `open()` no longer follows the locale ([PEP 686](https://peps.python.org/pep-0686/))
+- **New builtins**: `frozendict` ([PEP 814](https://peps.python.org/pep-0814/)) and `sentinel` ([PEP 661](https://peps.python.org/pep-0661/))
+- **Unpacking in comprehensions**: for example, `[*L for L in lists]` ([PEP 798](https://peps.python.org/pep-0798/))
+- **New `profiling` package** with the Tachyon sampling profiler ([PEP 799](https://peps.python.org/pep-0799/))
+- **Frame pointers** on by default ([PEP 831](https://peps.python.org/pep-0831/))
+- **Stable ABI for free-threaded builds**: the `abi3t` target ([PEP 803](https://peps.python.org/pep-0803/))
+
+It shipped a week late, after rc3 was held back to fix a lazy-import regression.
+
+[What's new in Python 3.15 →](https://docs.python.org/3/whatsnew/3.15.html)
+
+</details>
+
+<details class="ref-box">
+<summary><span class="ref-box-title">Python 3.16 preview</span><span class="ref-box-date">Due Oct 5, 2027</span></summary>
+
+Still in alpha, so details can change until beta freezes the feature set.
+
+- **None-coalescing operator**: `x ?? y` gives `y` only when `x` is `None` ([PEP 824](https://peps.python.org/pep-0824/))
+- **`re`**: nested character sets, set operations, and matching by Unicode properties
+- **`uuid4()` and `uuid7()`** in C, roughly 15-30x faster than the pure-Python versions
+- **Faster startup** from garbage collection and built-in object construction changes
+- **Friendlier `SyntaxError`s**: suggests the Python equivalent for `switch x:`, `delete x`, `&&`, and `||`
+- **`ssl`**: Encrypted Client Hello when built against OpenSSL 4.0 or later
+- **`math`**: half-turn functions `cospi()`, `sinpi()`, and `tanpi()`
+- **`os.pidfd_getfd()`**: duplicates a file descriptor from another process (Linux 5.6+)
+- **`curses`** rewrite with wide-character support and a new complex-character type
+- **New build targets**: tvOS, watchOS, and visionOS, not yet official [PEP 11](https://peps.python.org/pep-0011/) tiers
+- **Planned removals**: `collections.abc.ByteString` in 3.17, and the `ast` slice classes in 3.21
+
+**Schedule** ([PEP 826](https://peps.python.org/pep-0826/)):
+
+- [Alpha 1](https://www.python.org/downloads/release/python-3160a1/): October 13, 2026
+- [Alpha 2](https://www.python.org/downloads/release/python-3160a2/): November 10, 2026
+- [Alpha 3](https://www.python.org/downloads/release/python-3160a3/): December 15, 2026
+- Beta 1: May 4, 2027
+- Release candidate 1: July 27, 2027
+- Final: October 5, 2027
+
+</details>
 
 ## How Python Support Works
 
@@ -77,8 +110,6 @@ A scannable "what's new" for modern Python 3 releases. Python ships one feature 
   patches until it reaches roughly 5 years old.
 - The **latest one or two releases** are the ones receiving regular bug fixes (the "Active" rows above). Older supported
   versions get security fixes only.
-- **3.10 reached end-of-life on October 1, 2026**, shortly after the 3.15 release; if you're still on it, plan
-  the jump now.
 - **Free-threading** (PEP 703 / 779) is the big ongoing shift: experimental in 3.13, officially supported in 3.14. It
   removes the GIL but is still opt-in via a separate build.
 

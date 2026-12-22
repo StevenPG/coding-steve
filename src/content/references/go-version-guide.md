@@ -3,21 +3,37 @@ title: Go Version Guide
 description: What's new in each major Go release, with support status marked and links to release notes.
 slug: go-version-guide
 pubDatetime: 2026-06-26T12:00:00.000Z
-modDatetime: 2026-12-15T12:00:00.000Z
+modDatetime: 2026-12-22T12:00:00.000Z
 tags:
   - golang
 order: 2
+# Upkeep: keep the intro and tables short. Release, patch, and preview details go
+# in a collapsible ref-box, one bullet per change, never a running paragraph.
 ---
 
 A scannable "what's new" for every major Go release. Go ships a major version roughly every **six months** (February
 and August) under the [Go 1 compatibility promise](https://go.dev/doc/go1compat), so upgrades are almost always
 painless.
 
-> **Go has no LTS.** The Go team provides security and critical bug fixes for the **two most recent** major releases
-> only. In practice, staying within one or two versions of the latest is the supported path; there is no
-> long-term branch to pin to. Version numbers below link to the official release notes.
+**Jump to:** [Current versions](#current-versions) &middot; [Release history](#release-history) &middot;
+[Release details](#release-details) &middot; [How support works](#how-go-support-works)
+
+## Current Versions
+
+| Line     | Run this      | Released    | Support                 |
+| :------- | :------------ | :---------- | :---------------------- |
+| **1.27** | **go1.27.5**  | Dec 8, 2026 | Until 1.29 ships        |
+| **1.26** | **go1.26.12** | Dec 8, 2026 | Until 1.28 ships        |
+| 1.25     | -             | -           | Ended when 1.27 shipped |
+
+- **Go has no LTS.** Only the two most recent major releases get security and critical bug fixes.
+- **Upgrade promptly** if you run a reverse proxy, serve HTTP/1, parse headers from untrusted sources, or run `cgo` on
+  untrusted code. The last two security batches cover all of these.
+- **Next up:** Go 1.28, expected around February 2027.
 
 ## Release History
+
+Version numbers link to the official release notes.
 
 | Version                           | Released | Highlights                                                                                                                                                                                                                                                                         |
 | :-------------------------------- | :------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -37,39 +53,72 @@ painless.
 | [1.5](https://go.dev/doc/go1.5)   | Aug 2015 | Compiler & runtime rewritten in Go, concurrent low-latency GC, `GOMAXPROCS` defaults to all CPUs                                                                                                                                                                                   |
 | [1.0](https://go.dev/doc/go1)     | Mar 2012 | First stable release, the Go 1 compatibility guarantee begins                                                                                                                                                                                                                      |
 
-> **[Go 1.27](https://go.dev/doc/go1.27) shipped on schedule in August 2026.** Beyond the table above, it also added
-> response-file (`@file`) support to `compile`/`link`/`asm`/`cgo`/`cover`/`pack`, generalized function type inference,
-> struct literal keys as any field selector, `go mod tidy` merging duplicate `require` blocks, the `stdversion` vet
-> check on by default in `go test`, and bumped the bundled Unicode tables from 15 to 17. `gofmt`'s alignment logic
-> changed slightly, so expect minor whitespace diffs the first time you reformat. Security-only patches followed:
-> **go1.27.2** (October 8, 2026, fixes across the `go` command, `crypto/tls`, `html/template`, `net/http`,
-> `net/textproto`, and `os`) and **go1.27.3** (October 19, 2026, a `crypto/x509` fix, paired with **go1.26.10** for
-> anyone still on the 1.26 line). A larger security batch followed: **go1.27.4** and **go1.26.11** (November 10, 2026) together fix 12 vulnerabilities, including an HTTP/1 server crash reachable through `MaxBytesReader`
-> (CVE-2026-97054) and a cluster of `cgo` build-flag issues that can lead to arbitrary code execution or file writes
-> at build or link time (CVE-2026-97033 through CVE-2026-97036). Upgrade promptly if your build pipeline runs `cgo`
-> against untrusted source, or if you serve HTTP/1 traffic with `http.MaxBytesReader`.
->
-> A second security batch followed on **December 8, 2026**: **go1.27.5** and **go1.26.12** together fix six more
-> vulnerabilities, this time all in `net/http` and the packages built on it. The headline fix closes a cross-request
-> leak in an HTTPS proxy, where a proxied connection got cached under the *target* host's address instead of the
-> proxy's, letting the proxy see a client's later requests to that target (CVE-2026-97053). The rest are
-> resource-exhaustion bugs reachable from untrusted input: excessive CPU converting long, invalid Unicode hostnames
-> via IDNA (CVE-2026-97044); unbounded memory from error values while decoding malicious `encoding/json` input
-> (CVE-2026-97050); large `Content-Disposition` headers pinned in memory despite short field/file names
-> (CVE-2026-97049); excessive allocations from unused RFC 2231 continuation parameters in `Content-Type` /
-> `Content-Disposition` headers (CVE-2026-97048); and heavy CPU use in `net/http/httputil.ReverseProxy` from
-> inefficient trailer deduplication when a backend sends many trailers (CVE-2026-97047). Upgrade promptly if you run
-> a reverse proxy or parse headers from untrusted clients or backends.
->
-> **Go 1.28** is next, expected around **February 2027** under the usual six-month cadence. As of November 2026 the
-> draft notes have real content: two new `go vet` analyzers (`scannererr`, `sqlrowserr`), a bootstrap requirement of
-> Go 1.26.0 or newer, stricter `crypto/x509` parsing that rejects trailing data, new `flag.FlagSet.All` and
-> `Flag.IsSet` helpers, a `net/url.MustParse` convenience, new `regexp` iterator methods, an `net/http` HTTP/2 server
-> change around idle goroutines, and Landlock policy support in `syscall.SysProcAttr` on Linux, alongside several
-> deprecations (`debug/pe.ImportDirectory`, `go/build.ArchChar`, `net.DNSConfigError`). Track progress via
-> the [draft release notes](https://tip.golang.org/doc/go1.28), the
-> [release history](https://go.dev/doc/devel/release) for published versions, and the
-> [milestone tracker](https://github.com/golang/go/milestones) for what's landing.
+## Release Details
+
+<details class="ref-box">
+<summary><span class="ref-box-title">go1.27.5 and go1.26.12</span><span class="ref-box-date">Dec 8, 2026</span></summary>
+
+Six security fixes, all in `net/http` and the packages built on it:
+
+- **Cross-request leak in an HTTPS proxy** (CVE-2026-97053): a proxied connection was cached under the target host's address, letting the proxy see a client's later requests to that target
+- **Slow hostname conversion** (CVE-2026-97044): long, invalid Unicode hostnames used excessive CPU in IDNA
+- **Unbounded memory in `encoding/json`** (CVE-2026-97050): from error values while decoding malicious input
+- **Memory pinned by `Content-Disposition`** (CVE-2026-97049): large headers were kept despite short field and file names
+- **Excessive allocations from headers** (CVE-2026-97048): unused RFC 2231 continuation parameters in `Content-Type` and `Content-Disposition`
+- **Heavy CPU in `httputil.ReverseProxy`** (CVE-2026-97047): inefficient trailer deduplication when a backend sends many trailers
+
+</details>
+
+<details class="ref-box">
+<summary><span class="ref-box-title">go1.27.4 and go1.26.11</span><span class="ref-box-date">Nov 10, 2026</span></summary>
+
+Twelve security fixes, including:
+
+- **HTTP/1 server crash** reachable through `http.MaxBytesReader` (CVE-2026-97054)
+- **`cgo` build-flag issues** that can lead to arbitrary code execution or file writes at build or link time (CVE-2026-97033 through CVE-2026-97036)
+
+</details>
+
+<details class="ref-box">
+<summary><span class="ref-box-title">go1.27.2 and go1.27.3</span><span class="ref-box-date">Oct 2026</span></summary>
+
+- **go1.27.3** (Oct 19): a `crypto/x509` fix, paired with **go1.26.10** for the 1.26 line
+- **go1.27.2** (Oct 8): fixes across the `go` command, `crypto/tls`, `html/template`, `net/http`, `net/textproto`, and `os`
+
+</details>
+
+<details class="ref-box">
+<summary><span class="ref-box-title">Go 1.27: smaller changes</span><span class="ref-box-date">Aug 2026</span></summary>
+
+Beyond the highlights in the table:
+
+- **Build tools**: response-file (`@file`) support in `compile`, `link`, `asm`, `cgo`, `cover`, and `pack`
+- **Language**: generalized function type inference, and struct literal keys can be any field selector
+- **`go mod tidy`** merges duplicate `require` blocks
+- **`go test`** runs the `stdversion` vet check by default
+- **Unicode tables** move from version 15 to 17
+- **`gofmt`** alignment changed slightly, so expect small whitespace diffs the first time you reformat
+
+[Release notes →](https://go.dev/doc/go1.27)
+
+</details>
+
+<details class="ref-box">
+<summary><span class="ref-box-title">Go 1.28 preview</span><span class="ref-box-date">Expected Feb 2027</span></summary>
+
+From the draft notes as of November 2026:
+
+- **New `go vet` analyzers**: `scannererr` and `sqlrowserr`
+- **Bootstrap** requires Go 1.26.0 or newer
+- **`crypto/x509`** parsing is stricter and rejects trailing data
+- **New helpers**: `flag.FlagSet.All`, `Flag.IsSet`, `net/url.MustParse`, and `regexp` iterator methods
+- **`net/http`**: an HTTP/2 server change around idle goroutines
+- **Linux**: Landlock policy support in `syscall.SysProcAttr`
+- **Deprecated**: `debug/pe.ImportDirectory`, `go/build.ArchChar`, and `net.DNSConfigError`
+
+Follow along in the [draft release notes](https://tip.golang.org/doc/go1.28) and the [milestone tracker](https://github.com/golang/go/milestones).
+
+</details>
 
 ## How Go Support Works
 
