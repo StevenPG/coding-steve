@@ -9,15 +9,34 @@ tags:
   - java
   - spring
 order: 0
+# Upkeep: keep notes under each table to a few short bullets. Release and patch
+# details go in that section's collapsible ref-box, one bullet per change.
 ---
 
-Quick lookup tables for aligning your JDK, Gradle, Spring Boot, and Spring Cloud versions. Kept current as new versions
-ship, so bookmark it. For the official, authoritative matrix, see Spring's
+Which Java, Spring Cloud, and Gradle versions work with your Spring Boot version. For the official matrix, see Spring's
 [Support Mapping](https://spring.io/projects/generations).
 
-**Jump to:** [Spring Boot &harr; Java](#spring-boot--java) &middot;
+**Jump to:** [Current versions](#current-versions) &middot;
+[Spring Boot &harr; Java](#spring-boot--java) &middot;
 [Spring Cloud &harr; Spring Boot](#spring-cloud--spring-boot) &middot;
 [Gradle &harr; Java](#gradle--java)
+
+## Current Versions
+
+Find your Spring Boot line and read across.
+
+| Spring Boot | Java    | Spring Cloud           | Open-source support |
+| :---------- | :------ | :--------------------- | :------------------ |
+| **4.2.x**   | 17 - 27 | 2026.0.x (Paddington)  | Yes, end date TBD   |
+| **4.1.x**   | 17 - 26 | 2025.1.x (Oakwood)     | Until July 31, 2027 |
+| **4.0.x**   | 17 - 25 | 2025.1.x (Oakwood)     | Until Dec 31, 2026  |
+| **3.5.x**   | 17 - 25 | 2025.0.x (Northfields) | Ended June 30, 2026 |
+
+**Gradle:** run **9.9.4**, or **8.14.9** if you're still on 8.x. Earlier 9.9 releases have known security flaws.
+
+> **Patch your JDK for Java4Shell** ([CVE-2026-114938](https://nvd.nist.gov/vuln/detail/CVE-2026-114938)). It affects
+> every Java version that current Spring Boot releases target. Oracle lists 21.0.13, 25.0.5, and 27.0.1 as fixed.
+> [Details below](#java4shell).
 
 ## Spring Boot &harr; Java
 
@@ -39,21 +58,31 @@ ship, so bookmark it. For the official, authoritative matrix, see Spring's
 | 2.0.x               | Java 8 - 9                                    |
 | 1.5.x               | Java 6 - 8                                    |
 
-Spring Boot 4.x and 3.x baseline on Java 17. **Spring Boot 4.2.0 reached GA on November 19, 2026**, confirming the Java 17-27 range above. It ships
-the new default Buildpacks builder (`paketobuildpacks/ubuntu-resolute-builder`, on an Ubuntu 26.04 base), refined
-forwarded-header support for reactive servers (they no longer trust forwarded headers by default on cloud
-platforms), and deprecates Apache Pulsar support. It pulls in Spring Framework 7.1.0, Spring Security 7.2.0, and
-Spring Batch 6.1.0. Patch releases **4.1.3** and **4.0.10** shipped the same day. As of November 2026, **4.0.x**,
-**4.1.x**, and **4.2.x** are all in open-source support: 4.0.x until **December 31, 2026** and 4.1.x until
-**July 31, 2027** (4.2.x's end date will follow once published). **3.5.x reached OSS end-of-life on June 30, 2026**
-(commercial support continues). Source: [endoflife.date](https://endoflife.date/spring-boot#java-compatibility).
+- Spring Boot 3.x and 4.x need **Java 17 or later**.
+- Spring Boot 3.5.x is out of open-source support; commercial support continues.
+- Source: [endoflife.date](https://endoflife.date/spring-boot#java-compatibility)
 
-> **Security note:** A critical OpenJDK flaw nicknamed "Java4Shell" ([CVE-2026-114938](https://nvd.nist.gov/vuln/detail/CVE-2026-114938)),
-> a heap out-of-bounds write in the hardware-accelerated Base64 decoder, was fixed across vendor builds on
-> November 17, 2026. It affects OpenJDK 17.0.6 and later, plus all 21, 25, and 27 builds before the November 2026
-> patch level (Oracle lists 21.0.13, 25.0.5, and 27.0.1 as fixed). Every Java version a current Spring Boot release
-> targets is in the affected range, so make sure your JDK distribution is patched regardless of which Spring Boot
-> line you're on. Java 8 and 11 are not affected.
+<details class="ref-box">
+<summary><span class="ref-box-title">Spring Boot 4.2.0</span><span class="ref-box-date">Nov 19, 2026</span></summary>
+
+- **Pulls in** Spring Framework 7.1.0, Spring Security 7.2.0, and Spring Batch 6.1.0
+- **New default Buildpacks builder**: `paketobuildpacks/ubuntu-resolute-builder`, based on Ubuntu 26.04
+- **Forwarded headers**: reactive servers no longer trust them by default on cloud platforms
+- **Deprecated**: Apache Pulsar support
+- **Released the same day**: patches 4.1.3 and 4.0.10
+
+</details>
+
+<details class="ref-box">
+<summary><span class="ref-box-title">Java4Shell</span><span class="ref-box-date">CVE-2026-114938</span></summary>
+
+- <span id="java4shell">**What it is**</span>: a critical heap out-of-bounds write in OpenJDK's hardware-accelerated Base64 decoder
+- **Affected**: OpenJDK 17.0.6 and later, plus all 21, 25, and 27 builds, before the November 2026 patch level
+- **Not affected**: Java 8 and 11
+- **Fixed**: across vendor builds on November 17, 2026 (Oracle lists 21.0.13, 25.0.5, and 27.0.1)
+- **What to do**: update your JDK distribution, whichever Spring Boot line you're on
+
+</details>
 
 ## Spring Cloud &harr; Spring Boot
 
@@ -72,15 +101,29 @@ Spring Batch 6.1.0. Patch releases **4.1.3** and **4.0.10** shipped the same day
 | Finchley                                                                                                    | Spring Boot 2.0.x                                                             |
 | Edgware                                                                                                     | Spring Boot 1.5.x                                                             |
 
-Don't mix trains and Boot versions arbitrarily; always confirm against the specific release train's docs.
-**Spring Cloud 2026.0.0 (Paddington) reached
-GA on November 20, 2026**, built alongside Spring Boot 4.2.0 and bundling 14 modules at version 5.1.0. Spring Cloud
-Bus is gone as a standalone module in this train; its functionality has been folded into Spring Cloud Stream. The
-prior train, **2025.1.x (Oakwood)**, also got a patch the same day: **2025.1.5** (November 20, 2026, bundling
-Commons 5.0.5, Config 5.0.7, and Gateway 5.0.5, and still supporting Spring Boot 4.0.x/4.1.x). Upgrade to Paddington
-once you've moved to Boot 4.2.x; stay on an updated Oakwood patch if you're still on 4.0.x or 4.1.x.
+- **On Boot 4.2.x:** use Paddington.
+- **On Boot 4.0.x or 4.1.x:** stay on the latest Oakwood patch.
+- Don't mix trains and Boot versions; check the release train's own docs.
+
+<details class="ref-box">
+<summary><span class="ref-box-title">Spring Cloud 2026.0.0 (Paddington)</span><span class="ref-box-date">Nov 20, 2026</span></summary>
+
+- **Built alongside** Spring Boot 4.2.0, with 14 modules at version 5.1.0
+- **Spring Cloud Bus is gone** as a standalone module; its functionality is now part of Spring Cloud Stream
+
+</details>
+
+<details class="ref-box">
+<summary><span class="ref-box-title">Spring Cloud 2025.1.5 (Oakwood)</span><span class="ref-box-date">Nov 20, 2026</span></summary>
+
+- **Supports** Spring Boot 4.0.x and 4.1.x
+- **Bundles** Commons 5.0.5, Config 5.0.7, and Gateway 5.0.5
+
+</details>
 
 ## Gradle &harr; Java
+
+Each row is the Gradle version that _first_ supported running on that Java release.
 
 | Gradle Version | Latest Supported Java Version |
 | :------------- | :---------------------------- |
@@ -98,27 +141,43 @@ once you've moved to Boot 4.2.x; stay on an updated Oakwood patch if you're stil
 | 7.0            | Java 16                       |
 | 6.7            | Java 15                       |
 
-Shows the Gradle version that _first_ added support for running on each Java release. Gradle 9.8 added full Java 27
-support for both toolchains and the daemon, so Gradle itself now runs on Java 17&ndash;27; JVM 28 isn't supported yet
-(note: Gradle isn't tested on macOS `AMD64` with Java 27+). **Gradle 9.9.0 GA'd November 6, 2026**, headlined by
-incremental compilation for Kotlin DSL scripts via the Kotlin Build Tools API (up to 65% faster script recompilation
-after a `buildSrc` or included-build change in large multi-project builds), plus test filtering for non-method JUnit
-Platform tests (ArchUnit rules, Spek scopes) and predefined Problems API groups. Two patches followed fast: **9.9.1**
-(November 10, 2026, three security fixes) and **9.9.2** (November 19, 2026, four more security fixes, including an
-SFTP repository host-key-verification bypass and a daemon registry briefly readable by other local users, plus a
-regression fix for plugin resolution against repositories that return 401 for the plugin marker jar). A third patch,
-**9.9.3** (November 27, 2026), carries no new security fixes; it just fixes a 9.9.2 regression where Gradle failed to
-start when `GRADLE_USER_HOME` sat on an ImDisk RAM disk. A fourth patch, **9.9.4** (December 10, 2026), fixes two
-security issues: a critical (9.3) code-injection flaw in Kotlin DSL plugin accessors and a high-severity (8.9) bug
-where a repository content filter's `includeModule` matched by regular expression instead of an exact module name.
-It also upgrades vulnerable third-party dependencies (Apache Commons Codec, Apache MINA SSHD, and dd-plist), and
-fixes the `wrapper` task so regenerating it keeps an existing `gradle-wrapper.properties`' distribution type,
-timeouts, retries, and paths instead of overwriting them with defaults (the `distributionUrl` itself still
-regenerates). Run **9.9.4**; don't stay on 9.9.0 through 9.9.3. The same two security fixes and dependency upgrades
-also shipped the same day in **8.14.9** for anyone still on the 8.x line, alongside Java 24 support for the Gradle
-daemon and toolchains and the same ImDisk `GRADLE_USER_HOME` startup fix. You can still compile/test against newer
-JDKs via toolchains while running Gradle itself on an older supported JVM. Source:
-[Gradle compatibility docs](https://docs.gradle.org/current/userguide/compatibility.html).
+- Gradle 9.8 and later run on **Java 17 - 27**. Java 28 isn't supported yet.
+- Gradle isn't tested on macOS `AMD64` with Java 27 or later.
+- You can compile and test against a newer JDK with toolchains while Gradle itself runs on an older one.
+- Source: [Gradle compatibility docs](https://docs.gradle.org/current/userguide/compatibility.html)
+
+<details class="ref-box">
+<summary><span class="ref-box-title">Gradle 9.9.4 and 8.14.9</span><span class="ref-box-date">Dec 10, 2026</span></summary>
+
+Both releases include:
+
+- **Critical security fix (9.3)**: code injection in Kotlin DSL plugin accessors
+- **High-severity security fix (8.9)**: a repository content filter's `includeModule` matched by regular expression instead of exact module name
+- **Dependency upgrades** for vulnerable Apache Commons Codec, Apache MINA SSHD, and dd-plist versions
+
+Only in 9.9.4:
+
+- **`wrapper` task fix**: regenerating keeps the distribution type, timeouts, retries, and paths in `gradle-wrapper.properties`; `distributionUrl` still regenerates
+
+Only in 8.14.9:
+
+- **Java 24 support** for the Gradle daemon and toolchains
+- **Startup fix** when `GRADLE_USER_HOME` is on an ImDisk RAM disk (fixed for 9.x in 9.9.3)
+
+</details>
+
+<details class="ref-box">
+<summary><span class="ref-box-title">Gradle 9.9.0 to 9.9.3</span><span class="ref-box-date">Nov 2026</span></summary>
+
+- **9.9.3** (Nov 27): fixes a 9.9.2 regression where Gradle failed to start with `GRADLE_USER_HOME` on an ImDisk RAM disk
+- **9.9.2** (Nov 19): four security fixes, including an SFTP host-key-verification bypass and a daemon registry briefly readable by other local users; also fixes plugin resolution against repositories that return 401 for the plugin marker jar
+- **9.9.1** (Nov 10): three security fixes
+- **9.9.0** (Nov 6):
+  - Incremental compilation for Kotlin DSL scripts, up to 65% faster after a `buildSrc` or included-build change in large multi-project builds
+  - Test filtering for non-method JUnit Platform tests, such as ArchUnit rules and Spek scopes
+  - Predefined Problems API groups
+
+</details>
 
 ---
 
