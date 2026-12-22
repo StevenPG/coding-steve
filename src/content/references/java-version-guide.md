@@ -3,22 +3,79 @@ title: Java Version Guide
 description: What's new in each Java release from 8 onward, with LTS versions marked and links to release notes.
 slug: java-version-guide
 pubDatetime: 2026-06-26T12:00:00.000Z
-modDatetime: 2026-12-15T12:00:00.000Z
+modDatetime: 2026-12-22T12:00:00.000Z
 tags:
   - java
 order: 1
+# Upkeep: keep the intro and tables short. Release, patch, and preview details go
+# in a collapsible ref-box, one bullet per change, never a running paragraph.
 ---
 
 A "what's new" for every Java feature release since Java 8. Since Java 9, a feature release ships every **six months**
 (March and September). **LTS** (Long-Term Support) releases, the ones most teams standardize on, now
 arrive every **two years**; earlier they were three years apart.
 
-**LTS line:** 8 &middot; 11 &middot; 17 &middot; 21 &middot; 25 (next: **29** in September 2027, per
-[Oracle's roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html)). Expand any release below for its
-highlights and a link to the release notes. For the complete picture of any version, see the
-[JEP index](https://openjdk.org/jeps/0).
+**Jump to:** [Current versions](#current-versions) &middot; [Security: Java4Shell](#java4shell) &middot;
+[Releases](#releases) &middot; [How support works](#how-java-support-works)
+
+## Current Versions
+
+| Line   | Type   | Patched for Java4Shell at |
+| :----- | :----- | :------------------------ |
+| **27** | Latest | 27.0.1                    |
+| **25** | LTS    | 25.0.5                    |
+| **21** | LTS    | 21.0.13                   |
+| **17** | LTS    | Check your vendor         |
+| 11     | LTS    | Not affected              |
+| 8      | LTS    | Not affected              |
+
+- **Next release:** Java 28 (non-LTS), due March 9, 2027.
+- **Next LTS:** Java 29, September 2027, per
+  [Oracle's roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html).
+- **Next security update:** Oracle's quarterly Critical Patch Update on January 19, 2027.
+
+<details class="ref-box">
+<summary><span class="ref-box-title">Java4Shell: patch now</span><span class="ref-box-date">CVE-2026-114938</span></summary>
+
+- <span id="java4shell">**What it is**</span>: a heap out-of-bounds write in the hardware-accelerated (AVX-512/C2 intrinsic) Base64 decoder ([CVE-2026-114938](https://nvd.nist.gov/vuln/detail/CVE-2026-114938))
+- **Impact**: memory corruption and, in some application paths, remote code execution without authentication
+- **Affected**: OpenJDK 17.0.6 and later, and every 21, 25, and 27 build older than the November 2026 patch level
+- **Not affected**: Java 8 and 11, which predate the vulnerable code
+- **Fix**: Oracle, OpenJDK, Corretto, and Zulu shipped patches on November 17, 2026; Temurin and some Linux distributions followed within days. The versions in the table are Oracle's, so confirm your build against your vendor's advisory.
+- **Can't patch yet?** Run with `-XX:-UseBASE64Intrinsics` to disable the affected code path
+
+</details>
 
 ## Releases
+
+Expand any release for its highlights and release notes. For every feature in a version, see the
+[JEP index](https://openjdk.org/jeps/0).
+
+<details class="ref-box">
+<summary><span class="ref-box-title">Java 28 preview</span><span class="ref-box-date">Due Mar 9, 2027</span></summary>
+
+The feature set is frozen at twelve JEPs.
+
+- **Value objects** (preview): Project Valhalla's first appearance in a feature release ([JEP 401](https://openjdk.org/jeps/401))
+- **Structured concurrency**: final, after seven previews ([JEP 543](https://openjdk.org/jeps/543))
+- **Ahead-of-time code compilation**: stores JIT-compiled native code in the AOT cache ([JEP 544](https://openjdk.org/jeps/544), [our benchmarks](/posts/java-28-aot-code-compilation-jep-544/))
+- **Simple JSON API** (incubator) ([JEP 540](https://openjdk.org/jeps/540))
+- **PEM encodings**: final ([JEP 542](https://openjdk.org/jeps/542))
+- **Generational Shenandoah** by default ([JEP 535](https://openjdk.org/jeps/535))
+- **ZGC**: faster startup and warmup ([JEP 545](https://openjdk.org/jeps/545)) and adaptive heap sizing ([JEP 546](https://openjdk.org/jeps/546))
+- **Strict field initialization in the JVM** (preview) ([JEP 539](https://openjdk.org/jeps/539))
+- **macOS/x64 port** deprecated for removal ([JEP 541](https://openjdk.org/jeps/541))
+- **Still in preview or incubator**: lazy constants (4th preview, [JEP 547](https://openjdk.org/jeps/547)) and the Vector API (13th incubator, [JEP 548](https://openjdk.org/jeps/548))
+
+**Schedule:**
+
+- Rampdown Phase One: December 3, 2026
+- Rampdown Phase Two: January 14, 2027
+- General availability: March 9, 2027
+
+[JDK 28 project page →](https://openjdk.org/projects/jdk/28/)
+
+</details>
 
 <details class="ref-box" open>
 <summary><span class="ref-box-title">Java 27</span><span class="ref-box-date">Sep 2026</span></summary>
@@ -240,38 +297,6 @@ highlights and a link to the release notes. For the complete picture of any vers
 [What's new in Java 8 →](https://www.oracle.com/java/technologies/javase/8-whats-new.html)
 
 </details>
-
-> **Java 27 reached GA on September 15, 2026**, shipping the nine JEPs listed above exactly as frozen at Rampdown
-> Phase Two. **Java 28** (non-LTS) is next, with Rampdown Phase One on December 3, 2026, Rampdown Phase Two on
-> January 14, 2027, and GA now scheduled for **March 9, 2027**, per the [JDK 28 project page](https://openjdk.org/projects/jdk/28/).
-> As of November 2026 it carries ten targeted JEPs: deprecating the **macOS/x64 port** for removal
-> ([JEP 541](https://openjdk.org/jeps/541)), a **Simple JSON API** incubator ([JEP 540](https://openjdk.org/jeps/540)),
-> finalized **PEM encodings** ([JEP 542](https://openjdk.org/jeps/542)), **strict field initialization in the JVM**
-> (preview, [JEP 539](https://openjdk.org/jeps/539)), **generational Shenandoah by default**
-> ([JEP 535](https://openjdk.org/jeps/535)), and a preview of **value objects** ([JEP 401](https://openjdk.org/jeps/401)),
-> Project Valhalla's first appearance in a feature release. Four more JEPs were targeted since our last review:
-> **structured concurrency** finalizing after seven rounds of preview ([JEP 543](https://openjdk.org/jeps/543)),
-> **ahead-of-time code compilation** ([JEP 544](https://openjdk.org/jeps/544), which stores JIT-compiled native code
-> in the AOT cache, see our [benchmark deep-dive](/posts/java-28-aot-code-compilation-jep-544/) for the numbers), and
-> two ZGC improvements for **faster startup and warmup** ([JEP 545](https://openjdk.org/jeps/545)) and **adaptive
-> heap sizing** ([JEP 546](https://openjdk.org/jeps/546)). An eleventh JEP joined on November 9: a fourth, no-change
-> preview of **lazy constants** ([JEP 547](https://openjdk.org/jeps/547), formerly Stable Values / Computed
-> Constants), whose review closed November 18 without objection. **JDK 28 entered Rampdown Phase One in late
-> November 2026**: Mark Reinhold forked the mainline to a stabilization repository, locking in a twelfth and final
-> JEP, a thirteenth incubator round of the **Vector API** ([JEP 548](https://openjdk.org/jeps/548)), with no further
-> JEPs to be added before the March 2027 GA. Early-access builds are up to **build 27** as of this review.
-
-> **Security advisory: patch now.** The November 17, 2026 quarterly Critical Patch Update fixes
-> [CVE-2026-114938](https://nvd.nist.gov/vuln/detail/CVE-2026-114938), nicknamed "Java4Shell": a heap out-of-bounds
-> write in the hardware-accelerated (AVX-512/C2 intrinsic) Base64 decoder that can corrupt memory and, in some
-> application paths, lead to remote code execution without authentication. It affects OpenJDK **17.0.6 and later**,
-> and every **21**, **25**, and **27** build older than the November 2026 patch level (Oracle's fixed baselines are
-> **21.0.13**, **25.0.5**, and **27.0.1**; check your specific distribution, such as Temurin, Corretto, or Zulu, for
-> its matching fixed build). **Java 8 and 11 are not affected**, since they predate the vulnerable intrinsic. Until
-> you can patch, the JVM flag `-XX:-UseBASE64Intrinsics` disables the affected code path as a mitigation. Oracle,
-> OpenJDK, Corretto, and Zulu shipped fixes on November 17; Temurin and some Linux distributions followed within a
-> few days. Confirm your build number against your vendor's own advisory. No further Java security releases landed
-> in the four weeks since; Oracle's next quarterly Critical Patch Update is scheduled for **January 19, 2027**.
 
 ## How Java Support Works
 
