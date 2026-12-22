@@ -5,6 +5,8 @@ modDatetime: 2026-06-19T12:00:00.000Z
 title: Spring Version Compatibility Cheatsheet
 slug: spring-compat-cheatsheet
 featured: false
+# Replaced by the reference page; public/_redirects sends this URL there.
+draft: true
 ogImage: /assets/default-og-image.png
 tags:
   - gradle
