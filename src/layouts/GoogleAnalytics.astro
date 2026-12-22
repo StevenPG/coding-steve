@@ -1,23 +1,20 @@
 ---
-type Props = { measurementId: string }
-const props = Astro.props as Props
-const measurementId = props.measurementId
+type Props = { measurementId: string };
+const { measurementId } = Astro.props as Props;
 ---
+
 <script
-  type='text/partytown'
+  is:inline
+  async
   src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
-<script
-  type='text/partytown'
-  data-ga-measurement-id={measurementId}
-  id='ga-init'
->
-  const measurementId = document
-    .getElementById('ga-init')
-    .getAttribute('data-ga-measurement-id')
-  window.dataLayer = window.dataLayer || []
+<script is:inline define:vars={{ measurementId }}>
+  window.dataLayer = window.dataLayer || [];
+  // gtag.js needs the real `arguments` object, not a rest-parameter array.
   function gtag() {
-    dataLayer.push(arguments) // eslint-disable-line
+    window.dataLayer.push(arguments); // eslint-disable-line prefer-rest-params
   }
-  gtag('js', new Date())
-  gtag('config', measurementId)
+  gtag("js", new Date());
+  // <ClientRouter /> navigations are counted by the GA property's enhanced
+  // measurement (browser history events), so don't also send page_view by hand.
+  gtag("config", measurementId);
 </script>
