@@ -114,8 +114,8 @@ const ogUrl = new URL(
   :global(.prose details.ref-box > *:not(summary):last-child) {
     @apply pb-5;
   }
-  :global(.prose details.ref-box > ul) {
-    @apply mt-0;
+  :global(.prose details.ref-box > ul:not(summary)) {
+    @apply mt-0 pl-10;
   }
 </style>
 
