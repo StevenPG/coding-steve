@@ -22,7 +22,7 @@ This is **Coding Steve** (stevenpg.com), a personal tech blog and project hub bu
 - **Blog posts**: Markdown files in `src/content/blog/` with Zod-validated frontmatter (defined in `src/content.config.ts`)
 - **Projects**: Markdown files in `src/content/projects/` (same `content.config.ts`), rendered at `/projects/` and `/projects/<slug>/`; an optional `relatedTag` field cross-links a project to blog posts sharing that tag
 - **Site config**: `src/config.ts` — site metadata, social links, pagination settings
-- **Astro config**: `astro.config.ts` — integrations (Tailwind, React, Sitemap, Partytown for analytics), remark plugins (TOC, collapse), Shiki code highlighting
+- **Astro config**: `astro.config.ts` — integrations (Tailwind, React, Sitemap), remark plugins (TOC, collapse), Shiki code highlighting
 - **Layouts/Pages**: `src/layouts/` and `src/pages/` — Astro file-based routing
 - **Components**: `src/components/` — mix of `.astro` and React (`.tsx`) components
 - **Utilities**: `src/utils/` — helper functions
