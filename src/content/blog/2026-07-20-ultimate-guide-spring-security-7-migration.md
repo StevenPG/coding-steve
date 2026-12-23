@@ -35,7 +35,7 @@ The single most important thing to understand before you start: **Spring Securit
 
 Spring Security 7 doesn't live in isolation. It's pulled in transitively by Spring Boot 4 / Spring Framework 7, and it inherits their baseline requirements.
 
-**Java 21 minimum.** Spring Framework 7 and Spring Boot 4 require Java 21 or newer. If you're on 17, that upgrade comes first.
+**Java 17 minimum.** Spring Framework 7 and Spring Boot 4 require Java 17 or newer, the same baseline as Spring Security 6, so staying on 17 won't block the upgrade.
 
 **Spring Boot 4.0 (or Framework 7.0 standalone).** In practice almost nobody uses Spring Security standalone. If you manage your version through Spring Boot, you get Spring Security 7 by moving to Boot 4. If you're doing that migration too, I wrote [The Ultimate Guide to Spring Boot 4 Migration](/posts/ultimate-guide-spring-boot-4-migration/) — read that alongside this one, because the Jackson 3 change described below is shared between them.
 
@@ -45,7 +45,7 @@ Here's the version baseline Spring Security 7.0 expects:
 
 | Component          | Version                         |
 | ------------------ | ------------------------------- |
-| Java               | 21+                             |
+| Java               | 17+                             |
 | Spring Framework   | 7.0                             |
 | Spring Boot        | 4.0                             |
 | Jackson            | 3.0                             |
@@ -442,7 +442,7 @@ Run it, review the diff carefully (never blind-commit a Rewrite run), and clean 
 Here's the ordered checklist I'd follow for a real migration:
 
 1. **Get to Spring Security 6.5 first** and fix _every_ deprecation warning. This is the whole game.
-2. **Upgrade to Java 21** if you aren't already there.
+2. **Make sure you're on Java 17 or later.**
 3. **Move to Spring Boot 4.0** (which brings Spring Framework 7 and Spring Security 7). See my [Spring Boot 4 migration guide](/posts/ultimate-guide-spring-boot-4-migration/).
 4. **Convert all security config to the Lambda DSL** — remove every `.and()`, replace any lingering `authorizeRequests()` with `authorizeHttpRequests()`.
 5. **Audit request patterns** for mid-path wildcards that `PathPatternParser` rejects.

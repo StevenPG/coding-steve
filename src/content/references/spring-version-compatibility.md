@@ -1,9 +1,9 @@
 ---
-title: Spring Version Compatibility Cheatsheet
-description: A continuously updated reference for aligning Java, Gradle, Spring Boot, and Spring Cloud versions.
+title: "Spring Boot Compatibility Matrix: Java, Spring Cloud and Gradle Versions"
+description: Spring Boot compatibility matrix showing which Java, Spring Cloud and Gradle versions work with each Spring Boot release, updated as new versions ship.
 slug: spring-version-compatibility
 pubDatetime: 2025-05-04T12:00:00.000Z
-modDatetime: 2026-12-22T12:00:00.000Z
+modDatetime: 2026-12-23T12:00:00.000Z
 tags:
   - gradle
   - java
