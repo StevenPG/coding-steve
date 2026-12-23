@@ -215,6 +215,8 @@ dependencies {
 
 This is the biggest breaking change in Spring Boot 4 for most projects. Jackson 3 is a major version bump with package renames, group ID changes, and class renames. If your application serializes or deserializes JSON (and it almost certainly does), this section applies to you.
 
+If you're here with a specific error message, [Jackson 3 Errors in Spring Boot 4](/posts/jackson-3-spring-boot-4-errors/) is a lookup table of the common ones with a tested fix for each.
+
 ### Group ID Change
 
 Jackson 3 moved some of its artifacts to a new Maven group ID:
