@@ -1,7 +1,6 @@
 ---
 author: StevenPG
 pubDatetime: 2026-07-20T00:00:00.000Z
-modDatetime: 2026-12-23T12:00:00.000Z
 title: "The Ultimate Guide to Spring Security 7 (Migrating from 6)"
 slug: ultimate-guide-spring-security-7-migration
 featured: true

@@ -1,7 +1,6 @@
 ---
 author: StevenPG
 pubDatetime: 2026-05-03T12:00:00.000Z
-modDatetime: 2026-12-23T12:00:00.000Z
 title: "The Ultimate Guide to Spring Batch 6"
 slug: ultimate-guide-spring-batch-6
 featured: true

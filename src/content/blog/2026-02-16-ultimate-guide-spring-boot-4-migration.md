@@ -1,7 +1,7 @@
 ---
 author: StevenPG
 pubDatetime: 2026-02-16T12:00:00.000Z
-modDatetime: 2026-12-23T12:00:00.000Z
+modDatetime: 2026-07-17T12:00:00.000Z
 title: "The Ultimate Guide to Spring Boot 4 Migration"
 slug: ultimate-guide-spring-boot-4-migration
 featured: true

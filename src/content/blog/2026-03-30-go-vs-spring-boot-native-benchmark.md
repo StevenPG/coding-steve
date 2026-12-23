@@ -1,7 +1,6 @@
 ---
 author: StevenPG
 pubDatetime: 2026-03-30T12:00:00.000Z
-modDatetime: 2026-12-23T12:00:00.000Z
 title: GraalVM Native Spring Boot vs Go — Build, Boot, and Benchmark
 description: A head-to-head comparison of GraalVM native Spring Boot 4 and Go, build time, startup time, and runtime throughput on a real HTTP + Kafka workload.
 slug: go-vs-spring-boot-native-benchmark
