@@ -30,6 +30,10 @@
   }
   body {
     @apply flex min-h-[100svh] flex-col bg-skin-fill font-mono text-skin-base selection:bg-skin-accent/70 selection:text-skin-inverted;
+    /* Break words too long for the line (class names, property keys) so they
+       don't make the whole page scroll sideways on phones. Not "anywhere",
+       which would also squash table columns. */
+    overflow-wrap: break-word;
   }
   section,
   footer {

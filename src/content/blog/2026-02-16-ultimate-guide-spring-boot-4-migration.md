@@ -37,7 +37,7 @@ I'm not going to sugarcoat it -- this is one of the larger Spring Boot migration
 
 Before touching your Spring Boot version, make sure your foundation is solid.
 
-**Java 17 minimum.** Spring Boot 4.0.x supports Java 17 through 25, the same baseline as 3.x, so staying on 17 won't block the upgrade. Check my [Spring Version Compatibility Cheatsheet](/references/spring-version-compatibility/) for the full matrix.
+**Java 17 minimum.** Spring Boot 4.0.x supports Java 17 through 25, the same baseline as 3.x, so staying on 17 won't block the upgrade. Check my [Spring Boot Compatibility Matrix](/references/spring-version-compatibility/) for every version.
 
 **Gradle 8.14+ minimum (Gradle 9 recommended).** Spring Boot 4 supports Gradle 8.14 and above. Gradle 9 is recommended and comes with its own set of changes (covered below).
 
@@ -545,5 +545,5 @@ Here's the ordered checklist I used for my own migration. Follow these steps in 
 - [Spring Boot 4.0 Release Notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes)
 - [Jackson 3 Migration Guide](https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md)
 - [Spring Boot 4 - What is JSpecify?](/posts/spring-boot-4-what-is-jspecify/) (my deep-dive)
-- [Spring Version Compatibility Cheatsheet](/references/spring-version-compatibility/) (my cheatsheet)
+- [Spring Boot Compatibility Matrix](/references/spring-version-compatibility/) (my reference page)
 - [Spring Boot 4 and Logbook](/posts/spring-boot-4-logbook-now-works/) (Jackson 3 migration example)
