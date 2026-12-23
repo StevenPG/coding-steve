@@ -224,6 +224,8 @@ switchUser.setExitUserMatcher(
 
 The pattern is consistent: wherever a `String url` setter disappeared, there's a `RequestMatcher` setter that takes a `PathPatternRequestMatcher.withDefaults().matcher(...)`.
 
+For the exact compiler errors, a before/after table, and the cases where the new matcher silently stops securing a URL, see [Replacing AntPathRequestMatcher in Spring Security 7](/posts/spring-security-7-antpathrequestmatcher/).
+
 ## Change 3: AuthorizationManager Replaces AccessDecisionManager
 
 The old voter-based authorization architecture — `AccessDecisionManager`, `AccessDecisionVoter`, `AffirmativeBased`, `ConfigAttribute` — is removed. It was deprecated throughout 6.x in favor of the simpler `AuthorizationManager` API, and 7.0 finishes the job.
