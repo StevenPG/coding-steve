@@ -4,7 +4,7 @@ pubDatetime: 2026-12-23T12:00:00.000Z
 title: "Jackson 3 Errors in Spring Boot 4: Causes and Fixes"
 slug: jackson-3-spring-boot-4-errors
 featured: false
-draft: true
+draft: false
 ogImage: /assets/default-og-image.png
 tags:
   - software
