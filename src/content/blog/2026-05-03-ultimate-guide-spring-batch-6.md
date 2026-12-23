@@ -1,6 +1,7 @@
 ---
 author: StevenPG
 pubDatetime: 2026-05-03T12:00:00.000Z
+modDatetime: 2026-12-23T12:00:00.000Z
 title: "The Ultimate Guide to Spring Batch 6"
 slug: ultimate-guide-spring-batch-6
 featured: true
@@ -1616,9 +1617,9 @@ jobOperatorTestUtils.startStep("stepName", params, new ExecutionContext());
 
 Additionally, `StepExecution.getSkipCount()` returns the total across all phases. For precise assertions, use the phase-specific accessors: `getReadSkipCount()`, `getProcessSkipCount()`, `getWriteSkipCount()`.
 
-### Java 21 Minimum
+### Java 17 Minimum (Unchanged)
 
-Spring Batch 6 requires Java 21 (up from Java 17 in Spring Batch 5). If you're on 17, upgrade first.
+Spring Batch 6 requires Java 17 or later, the same baseline as Spring Batch 5, so staying on 17 won't block the upgrade.
 
 ### JobParameters API Changes
 

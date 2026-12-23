@@ -1,6 +1,7 @@
 ---
 author: StevenPG
 pubDatetime: 2026-03-30T12:00:00.000Z
+modDatetime: 2026-12-23T12:00:00.000Z
 title: GraalVM Native Spring Boot vs Go — Build, Boot, and Benchmark
 description: A head-to-head comparison of GraalVM native Spring Boot 4 and Go, build time, startup time, and runtime throughput on a real HTTP + Kafka workload.
 slug: go-vs-spring-boot-native-benchmark
@@ -391,7 +392,7 @@ group = 'com.example'
 version = '0.0.1-SNAPSHOT'
 
 java {
-    // Spring Boot 4 requires Java 25. GraalVM CE for Java 25 is required for nativeCompile.
+    // Spring Boot 4 runs on Java 17+; this project targets 25. GraalVM CE for Java 25 is required for nativeCompile.
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
     }
