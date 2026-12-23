@@ -183,7 +183,7 @@ spring:
 
 That switches Tomcat's request handling, `@Async` (unless you defined your own executor), Kafka listener containers, and scheduled tasks onto virtual threads. Things to know in 2026:
 
-- **JDK floor:** if you enable this, run JDK 25. Running virtual threads on JDK 21 in 2026 means volunteering for the pre-JEP-491 pinning behavior for no reason. (Spring Boot 4 requires 21+; see my [Spring Boot 4 migration guide](/posts/ultimate-guide-spring-boot-4-migration).)
+- **JDK floor:** if you enable this, run JDK 25. Running virtual threads on JDK 21 in 2026 means volunteering for the pre-JEP-491 pinning behavior for no reason. (Spring Boot 4 itself only requires Java 17+; see my [Spring Boot 4 migration guide](/posts/ultimate-guide-spring-boot-4-migration).)
 - **Connection pools are still finite.** Virtual threads remove the *thread* ceiling, which means the next ceiling — usually Hikari's default 10 connections — arrives immediately. If you turn on virtual threads and latency gets *worse*, check `hikaricp.connections.pending` first. Size the pool for the database's capacity, and let virtual threads queue on the pool (that's cheap now).
 - **`@Async` context propagation** got meaningfully better in Spring Boot 4.1 — Micrometer context (trace IDs) now follows work across thread boundaries automatically. I cover this in the [Spring Boot 4.0 → 4.1 post](/posts/spring-boot-4-1-whats-new-what-breaks).
 - **Semaphores are your rate limiter.** The virtual-thread-native way to protect a fragile downstream is a plain `java.util.concurrent.Semaphore` around the call, not a thread pool size.

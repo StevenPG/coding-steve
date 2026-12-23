@@ -391,7 +391,7 @@ group = 'com.example'
 version = '0.0.1-SNAPSHOT'
 
 java {
-    // Spring Boot 4 requires Java 25. GraalVM CE for Java 25 is required for nativeCompile.
+    // Spring Boot 4 runs on Java 17+; this project targets 25. GraalVM CE for Java 25 is required for nativeCompile.
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
     }
