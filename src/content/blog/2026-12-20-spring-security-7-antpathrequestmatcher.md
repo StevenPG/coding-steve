@@ -1,10 +1,10 @@
 ---
 author: StevenPG
-pubDatetime: 2026-12-23T12:00:00.000Z
+pubDatetime: 2026-12-20T12:00:00.000Z
 title: "Spring Security 7: Replacing AntPathRequestMatcher"
 slug: spring-security-7-antpathrequestmatcher
 featured: false
-draft: true
+draft: false
 ogImage: /assets/default-og-image.png
 tags:
   - software
