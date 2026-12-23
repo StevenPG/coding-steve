@@ -1,10 +1,10 @@
 ---
 author: StevenPG
-pubDatetime: 2026-12-23T12:00:00.000Z
+pubDatetime: 2026-12-22T12:00:00.000Z
 title: "Spring Batch 5 to 6 Migration Guide: Every Breaking Change"
 slug: spring-batch-5-to-6-migration-guide
 featured: false
-draft: true
+draft: false
 ogImage: /assets/default-og-image.png
 tags:
   - software
