@@ -11,7 +11,7 @@ tags:
   - spring boot
   - spring batch
   - batch processing
-description: A deep-dive guide to Spring Batch 6 — covering architecture, chunk processing, readers/writers, fault tolerance, partitioning, testing, and every meaningful change from Spring Batch 5.
+description: A deep-dive guide to Spring Batch 6 — covering architecture, chunk processing, readers/writers, fault tolerance, partitioning, testing, and the main changes from Spring Batch 5.
 ---
 
 # The Ultimate Guide to Spring Batch 6
@@ -26,7 +26,7 @@ My goal is to make posts like this the SIMPLEST place on the internet to learn h
 
 This isn't a "hello world with a CSV" post. We're going to cover the full breadth of Spring Batch — architecture, chunk-oriented processing, every major reader and writer, fault tolerance, partitioning, listeners, testing, and observability — and show where Spring Batch 6 specifically changed things from version 5. Every code snippet reflects the current Spring Batch 6 API.
 
-If you're migrating from Spring Batch 5, there's a dedicated section at the end covering every breaking change. If you're starting fresh, you can read straight through.
+If you're migrating from Spring Batch 5, there's a short summary at the end, and the [Spring Batch 5 to 6 Migration Guide](/posts/spring-batch-5-to-6-migration-guide) covers every breaking change. If you're starting fresh, you can read straight through.
 
 ## Architecture Overview
 
@@ -1535,128 +1535,16 @@ With virtual threads you can set much higher parallelism than with platform thre
 
 ## Spring Batch 5 → 6 Migration
 
-If you're coming from Spring Batch 5, here's what changed.
+Coming from Spring Batch 5? These changes matter most:
 
-### Removed: JobBuilderFactory and StepBuilderFactory
+- **Java 17 is still the minimum.** You don't need Java 21.
+- **The database needs a script.** `BATCH_JOB_SEQ` was renamed to `BATCH_JOB_INSTANCE_SEQ`, and jobs fail to start without it.
+- **On Boot 4, use `spring-boot-starter-batch-jdbc`.** With auto-configuration, the plain `spring-boot-starter-batch` no longer stores job metadata.
+- **Batch 6 doesn't recognize Batch 5 job instances** that have identifying parameters. Finish failed jobs before you upgrade.
+- **`chunk(int, PlatformTransactionManager)` is deprecated.** Its replacement, `chunk(int)`, is a new implementation with different retry, listener and transaction behavior.
+- **`JobLauncher` and `JobLauncherTestUtils` are deprecated, not removed.** Use `JobOperator` and `JobOperatorTestUtils`.
 
-These were deprecated in Spring Batch 5.0.0 and removed in 6.0.
-
-```java
-// Spring Batch 4 / early 5 — removed in 6
-@Autowired
-private JobBuilderFactory jobBuilderFactory;
-
-@Autowired
-private StepBuilderFactory stepBuilderFactory;
-
-@Bean
-public Job myJob() {
-    return jobBuilderFactory.get("myJob")
-            .start(myStep())
-            .build();
-}
-
-// Spring Batch 6 — inject directly
-private final JobRepository jobRepository;
-private final PlatformTransactionManager transactionManager;
-
-@Bean
-public Job myJob() {
-    return new JobBuilder("myJob", jobRepository)
-            .start(myStep())
-            .build();
-}
-```
-
-### Removed: @EnableBatchProcessing Auto-configuration Side Effects
-
-In Spring Batch 5, using `@EnableBatchProcessing` disabled Spring Boot's auto-configuration. In Spring Batch 6, `JdbcDefaultBatchConfiguration` is the preferred extension point, and `@EnableBatchProcessing` behavior has been further narrowed.
-
-The recommendation: **delete `@EnableBatchProcessing`** and extend `JdbcDefaultBatchConfiguration` instead.
-
-### chunk(int, PlatformTransactionManager) → chunk(int).transactionManager(...)
-
-The two-argument `chunk()` overload on `StepBuilder` is deprecated in 6.0 and removed in 7.0. It also returned the legacy `SimpleStepBuilder`; the new single-argument form returns `ChunkOrientedStepBuilder`.
-
-```java
-// Spring Batch 5 — deprecated in 6, removed in 7
-new StepBuilder("step", jobRepository)
-    .<I, O>chunk(500, transactionManager)
-    .faultTolerant()
-    .noSkip(FatalException.class)
-    .noRetry(ValidationException.class)
-    ...
-
-// Spring Batch 6
-new StepBuilder("step", jobRepository)
-    .<I, O>chunk(500)
-    .transactionManager(transactionManager)
-    .faultTolerant()
-    // noSkip() and noRetry() don't exist — only add what you want skipped/retried
-    ...
-```
-
-`noSkip()` and `noRetry()` existed on `FaultTolerantStepBuilder` (the type returned by the old `.faultTolerant()` call) and are not present on `ChunkOrientedStepBuilder`. They aren't needed: anything not added to the skip or retry list is already implicitly excluded.
-
-`throttleLimit()` for multi-threaded steps is also gone. Control concurrency via the `TaskExecutor` pool size instead.
-
-### JobLauncherTestUtils → JobOperatorTestUtils
-
-The test utility class was renamed in Spring Batch 6. `@SpringBatchTest` now registers `JobOperatorTestUtils` (not `JobLauncherTestUtils`), and the launch methods changed:
-
-```java
-// Spring Batch 5 — removed in 6
-jobLauncherTestUtils.launchJob(params);
-jobLauncherTestUtils.launchStep("stepName", params);
-
-// Spring Batch 6
-jobOperatorTestUtils.startJob(params);
-jobOperatorTestUtils.startStep("stepName", params, new ExecutionContext());
-```
-
-Additionally, `StepExecution.getSkipCount()` returns the total across all phases. For precise assertions, use the phase-specific accessors: `getReadSkipCount()`, `getProcessSkipCount()`, `getWriteSkipCount()`.
-
-### Java 17 Minimum (Unchanged)
-
-Spring Batch 6 requires Java 17 or later, the same baseline as Spring Batch 5, so staying on 17 won't block the upgrade.
-
-### JobParameters API Changes
-
-Spring Batch 5 replaced the old untyped `JobParameter` with typed variants. In Spring Batch 6, the typed API is the only option — the string-keyed untyped parameters are gone.
-
-```java
-// Old — not available in 5+
-new JobParametersBuilder()
-        .addString("date", "2024-01-01")
-        .addLong("timestamp", System.currentTimeMillis())
-        .toJobParameters();
-
-// New — typed, explicit
-new JobParametersBuilder()
-        .addLocalDate("date", LocalDate.of(2024, 1, 1))
-        .addLong("runId", System.currentTimeMillis())
-        .toJobParameters();
-```
-
-### Deprecated API Cleanup
-
-Spring Batch 6 removed a number of APIs that were deprecated during the 5.x lifecycle:
-
-- `MapJobRegistry` → use `DefaultJobRegistry` (backed by a `ConcurrentHashMap` internally)
-- `MapStepRegistry` → same pattern
-- Legacy XML-based configuration support narrowed further — prefer Java config
-- `JsrFlowJob` and JSR-352 (Batch for Java EE) support removed entirely
-
-### ExecutionContext Serialization
-
-Spring Batch 6 defaults to `DefaultExecutionContextSerializer` which uses standard Java serialization. If you were using the `Jackson2ExecutionContextStringSerializer` explicitly, verify your configuration still sets it — the auto-configured serializer choice may have changed based on classpath.
-
-```java
-@Override
-protected ExecutionContextSerializer getExecutionContextSerializer() {
-    return new Jackson2ExecutionContextStringSerializer();
-}
-```
+The [Spring Batch 5 to 6 Migration Guide](/posts/spring-batch-5-to-6-migration-guide) has an ordered checklist, the scripts, and tested before-and-after results for each change.
 
 ## Configuration Reference
 
