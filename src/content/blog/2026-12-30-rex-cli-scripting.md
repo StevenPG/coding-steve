@@ -41,6 +41,29 @@ Both versions work. Both also had a way to get an exit status wrong:
 
 I ran everything here on December 30, 2026, with Rex 1.0.1 (the current stable release), tmux 3.4, Spring Boot 4.2.1 and JDK 21, in an Ubuntu 24.04 container. The scripts and their saved output are in [DemosAndArticleContent/blog/rex-cli-scripting](https://github.com/StevenPG/DemosAndArticleContent/tree/main/blog/rex-cli-scripting). Rex is changing quickly, so check your version before relying on any of this.
 
+## What Is Rex?
+
+Rex is a terminal whose work lives on a server instead of in the window you're looking at. According to [its docs](https://www.superlogical.com/rex/docs/what-is-rex), it has two parts:
+
+- **The server** runs your shells and programs and remembers their output. It runs on macOS, Linux, FreeBSD and Windows.
+- **The clients** show you what's running. There are apps for Mac and iOS, a Windows beta, and the `rex` command. There's no Linux app yet, only the server and the command line.
+
+Close the app and the build keeps going. tmux users already have that part. Rex adds native apps, connections to several servers at once, and a way for programs to report that they're working, waiting on you or failed.
+
+It also has a command line that can do most of this from a script: open panes, run commands, wait for them and read the results. Coding agents use the same commands, so whatever trips up a script can trip up an agent too. That's the part this post tests.
+
+## What I Tested and What I Didn't
+
+| Topic                                                                   | Basis                                              |
+| ----------------------------------------------------------------------- | -------------------------------------------------- |
+| Running, waiting on, reading and stopping commands with the Rex CLI     | Tested, output saved in the demo                   |
+| The Spring Boot pipeline in Rex and tmux, passing and failing           | Tested, output saved in the demo                   |
+| The Lua build script                                                    | Tested, output saved in the demo                   |
+| Every trap in the table above                                           | Tested; the two docs mismatches aren't in the demo |
+| `rex skill setup` for Claude Code                                       | Tested against an empty config directory           |
+| A coding agent working inside Rex                                       | Not tested, official docs only                     |
+| Mac, iOS and Windows apps, remote hosts, program status, preview builds | Not tested, official docs only                     |
+
 ## Installing Rex Without Root or systemd
 
 The [install script](https://www.superlogical.com/rex/docs/linux/installation) normally adds a package repository. `--user` installs only the binary, into `~/.local/bin`, and `--dry-run` prints what it would do:
@@ -313,8 +336,6 @@ scripts/rex-traps.sh
 ```
 
 The [README](https://github.com/StevenPG/DemosAndArticleContent/tree/main/blog/rex-cli-scripting) covers installation, the failing build, the Lua script and the restart test.
-
-I didn't test the Mac, iOS or Windows apps, or remote hosts over SSH or Tailscale.
 
 ## Resources
 
