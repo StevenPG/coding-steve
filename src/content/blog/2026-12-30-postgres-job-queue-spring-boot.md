@@ -48,9 +48,6 @@ Everything here ran on Postgres 18.7, Kafka 4.4.0, Spring Boot 4.2.1 and Java 21
 | [pgmq](https://github.com/pgmq/pgmq) 1.13.2                        | Postgres extension, queues as SQL functions | an extension       | ✅                     |
 | [db-scheduler](https://github.com/kagkarlsson/db-scheduler) 17.3.0 | Java library with its own table             | a dependency       | ✅                     |
 | Kafka 4.4.0, consumer group                                        | Partitioned log                             | a cluster          | ❌ (see below)         |
-| Kafka 4.4.0, share group                                           | Queue-style consumption of the same log     | a cluster          | ❌ (see below)         |
-
-Share groups are Kafka's own answer to "I want a queue". They hand out records one by one instead of assigning whole partitions, and Kafka calls them production-ready [since 4.2](https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/). They belong in any 2026 comparison.
 
 ## The Schema
 
@@ -192,13 +189,9 @@ I also killed real processes. A worker takes a job, gets `kill -9`, and a second
 | -------------------- | ----------------------- | -----------------------------------------: |
 | Hand-written         | 10 s lease              |                          6.9 s (6.3–7.1 s) |
 | pgmq                 | 10 s visibility timeout |                          7.0 s (6.9–7.1 s) |
-| Kafka share group    | defaults, 1 partition   |                          0.1 s (0.1–0.1 s) |
-| Kafka share group    | defaults, 16 partitions |                        44.3 s (0.1–44.3 s) |
 | Kafka consumer group | defaults, 16 partitions |                       44.7 s (44.6–44.9 s) |
 
 The wait is just a setting in every case: the lease for the Postgres queues, the session timeout (45 s by default) for a consumer group. The Postgres queues took about 7 s rather than 10 because about 3 s of the lease had already passed.
-
-The share group surprised me. When both workers read the same partition, the job moved over in 0.1 s. With 16 partitions split between them, it usually took 44 s. My reading is that the job sat in a partition assigned to the dead worker, and nobody else could have it until that worker's session timed out. I didn't confirm that in the broker's code.
 
 ## The Real Advantage: One Transaction
 
@@ -305,7 +298,6 @@ First with a handler that does nothing, to see the cost of the queue itself:
 | Hand-written, slow disk    |               315 (300–322) |             1,270 (1,174–1,273) |             4,729 (4,138–4,751) |
 | Hand-written, 50 per claim |      32,397 (26,785–37,524) |          59,332 (49,068–60,811) |          58,723 (44,325–61,034) |
 | pgmq, 50 per read          |      25,999 (19,831–29,839) |          45,944 (43,671–49,506) |          39,809 (36,639–46,313) |
-| Kafka share group          |   201,670 (192,219–222,487) |       142,249 (142,002–145,018) |       157,165 (153,946–161,135) |
 | Kafka, commit every poll   | 726,566 (632,764–1,012,288) | 2,058,666 (2,046,332–2,243,318) | 2,795,714 (2,701,996–2,815,343) |
 
 Kafka wins this by a mile, and it should. A consumer reads a chunk of the log and stores one number, its offset. A Postgres queue updates and deletes a row for every job.
@@ -317,8 +309,6 @@ But look at the rows in between:
 - **Kafka slows down too when you commit after every record.** 27,202 jobs/s is what careful per-message handling costs there.
 - **On a slower disk, workers matter more.** One worker does 315 jobs/s when a flush takes 1 ms longer. Sixteen do 4,729, because their commits share flushes.
 
-**Take the share group row as a rough range.** It got slower with more workers, and it's erratic: in a rerun, one 4-worker run reached 738,000 jobs/s while the other two stayed near 140,000. I don't know why.
-
 Now with a job that takes 10 ms, like a quick HTTP call:
 
 | Queue                |   1 worker |     4 workers |          16 workers |          64 workers |
@@ -327,11 +317,10 @@ Now with a job that takes 10 ms, like a quick HTTP call:
 | pgmq                 | 83 (83–84) | 331 (330–332) | 1,303 (1,285–1,328) | 3,376 (3,037–3,483) |
 | db-scheduler         | 91 (89–91) | 365 (347–366) | 1,429 (1,354–1,434) | 5,601 (5,283–5,709) |
 | Kafka consumer group | 98 (98–98) | 394 (393–394) | 1,572 (1,570–1,575) | 1,575 (1,573–1,579) |
-| Kafka share group    | 99 (98–99) | 394 (222–395) | 1,014 (1,010–1,080) | 4,691 (4,488–4,907) |
 
 **This is the table that looks like your application, and the differences are mostly gone.** With a perfect queue, 16 workers would do 1,600 per second.
 
-The interesting column is 64 workers. The Kafka consumer group stops at 16, because the topic has 16 partitions and each partition goes to one consumer. More workers sit idle. The Postgres queues don't have partitions, so they just keep going. Share groups remove that limit too. With 16 workers mine only reached two thirds of the ideal rate, and I didn't look into why.
+The interesting column is 64 workers. The Kafka consumer group stops at 16, because the topic has 16 partitions and each partition goes to one consumer. More workers sit idle. The Postgres queues don't have partitions, so they just keep going.
 
 ## Latency
 
@@ -344,7 +333,6 @@ Milliseconds from when a job was due until a handler got it, with 8 workers that
 | pgmq                    |  10.3 (9.9–12.4) |    40.9 (37.7–43.7) |    4.3 (4.0–9.8) |    36.9 (34.2–47.5) |
 | db-scheduler            | 55.1 (50.9–62.2) | 103.0 (102.2–104.5) | 63.1 (59.5–64.2) | 110.2 (107.1–112.4) |
 | Kafka consumer group    |    6.9 (6.9–6.9) |       7.6 (7.3–7.8) |    3.8 (3.8–3.9) |       6.5 (6.4–6.7) |
-| Kafka share group       |    6.9 (6.8–7.0) |      8.1 (7.3–10.3) |    3.7 (3.6–3.8) |       6.5 (6.4–6.7) |
 
 The Postgres numbers are the polling interval. Eight workers that each look every 50 to 150 ms find a job after about 10 ms. db-scheduler has one poller at 100 ms, so it takes half of that on average. Kafka's are mostly the 5 ms linger.
 
@@ -455,6 +443,7 @@ You also don't have to decide forever. Keep `enqueue()` behind an interface. If 
 ## What I Didn't Test
 
 - **A Kafka cluster.** One broker, no replication. A real cluster survives more, and its numbers will differ.
+- **Kafka share groups.** They're Kafka's new queue-style consumers, and they lift the one-worker-per-partition limit. They're too new for me to recommend yet, so this post sticks to consumer groups.
 - **Redis, JobRunr and [PgQue](https://www.postgresql.org/about/news/pgque-v01-postgres-3284/).** PgQue is worth a look if bloat is your main worry, because avoiding it is what it's built for.
 - **db-scheduler's crash recovery.** Its docs describe heartbeats every 5 minutes, and a job counts as dead after 6 missed ones. That's slow for a queue, so check those settings.
 - **Hours of load, big payloads, or a database that's busy with other work.**
