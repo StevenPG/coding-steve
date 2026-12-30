@@ -56,7 +56,7 @@ RAM stopped being cheap this year. In November
 [Raspberry Pi raised the 16GB Pi 5 by $80, to $385](https://www.raspberrypi.com/news/price-rises-for-some-16gb-raspberry-pi-products/).
 The 1GB model is
 [still $45](https://starryhope.com/minipcs/dram-price-spike-mini-pc-raspberry-pi-2026). On a 1GB board, a small VPS or a
-node packed with forty services, whether each one needs 512 MiB or 192 is the whole budget.
+node packed with forty services, whether each one needs 512 MiB or 256 is the whole budget.
 
 There's good writing on this already. Dave Syer's
 [Spring Boot Memory Performance](https://spring.io/blog/2015/12/10/spring-boot-memory-performance) from 2015 still has the
