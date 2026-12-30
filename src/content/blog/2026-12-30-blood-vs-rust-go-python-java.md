@@ -63,7 +63,7 @@ I didn't find an agent comparison that includes Python or Java, so that's what I
 
 ## The setup
 
-The agent is **Claude Code 2.1.358** at medium effort, running a Claude model: **[MODEL: to be filled in by StevenPG]**. Each run starts in
+The agent is **Claude Code 2.1.358** at medium effort, running the Claude Sonnet 5.6 model. Each run starts in
 a fresh directory with a hello-world project and a `TASK.md`, and gets the same prompt, tools and limits. There's no web access,
 and the agent can't see the hidden tests or any other run.
 
